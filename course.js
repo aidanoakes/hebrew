@@ -27,19 +27,25 @@ window.COURSE = {
         {
           "id": "greet",
           "title": "Greetings",
-          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is.",
+          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is. Achi and aluf are very casual. Aluf is also a top army rank, a general; a soldier is chayal.",
           "words": [
             {"he": "בּוֹקֶר טוֹב", "tr": "boker tov", "en": "good morning"},
             {"he": "עֶרֶב טוֹב", "tr": "erev tov", "en": "good evening"},
             {"he": "לַיְלָה טוֹב", "tr": "laila tov", "en": "good night"},
             {"he": "מַה נִּשְׁמַע?", "tr": "ma nishma?", "en": "how's it going?"},
             {"he": "הַכֹּל בְּסֵדֶר", "tr": "hakol beseder", "en": "everything's fine"},
-            {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"}
+            {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"},
+            {"he": "אַהְלָן", "tr": "ahlan", "en": "hi (slang)"},
+            {"he": "אָחִי", "tr": "achi", "en": "bro (to a man)"},
+            {"he": "אֲחוֹתִי", "tr": "achoti", "en": "sis (to a woman)"},
+            {"he": "אַלּוּף", "tr": "aluf", "en": "champ (to a man)"}
           ],
           "sentences": [
             {"he": "שָׁלוֹם, מַה נִּשְׁמַע?", "tr": "shalom, ma nishma?", "en": "Hello, how's it going?"},
             {"he": "הַכֹּל בְּסֵדֶר, תּוֹדָה", "tr": "hakol beseder, toda", "en": "Everything's fine, thank you"},
-            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"}
+            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"},
+            {"he": "אַהְלָן, אָחִי", "tr": "ahlan, achi", "en": "Hi, bro"},
+            {"he": "מַה נִּשְׁמַע, אַלּוּף?", "tr": "ma nishma, aluf?", "en": "How's it going, champ?"}
           ]
         },
         {
