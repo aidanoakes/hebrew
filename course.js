@@ -27,7 +27,7 @@ window.COURSE = {
         {
           "id": "greet",
           "title": "Greetings",
-          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is. Achi and aluf are very casual. Aluf is also a top army rank, a general; a soldier is chayal.",
+          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is.",
           "words": [
             {"he": "בּוֹקֶר טוֹב", "tr": "boker tov", "en": "good morning"},
             {"he": "עֶרֶב טוֹב", "tr": "erev tov", "en": "good evening"},
@@ -35,16 +35,39 @@ window.COURSE = {
             {"he": "מַה נִּשְׁמַע?", "tr": "ma nishma?", "en": "how's it going?"},
             {"he": "הַכֹּל בְּסֵדֶר", "tr": "hakol beseder", "en": "everything's fine"},
             {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"},
-            {"he": "אַהְלָן", "tr": "ahlan", "en": "hi (slang)"},
-            {"he": "אָחִי", "tr": "achi", "en": "bro (to a man)"},
-            {"he": "אַלּוּף", "tr": "aluf", "en": "champ (to a man)"}
+            {"he": "אַהְלָן", "tr": "ahlan", "en": "hi (slang)"}
           ],
           "sentences": [
             {"he": "שָׁלוֹם, מַה נִּשְׁמַע?", "tr": "shalom, ma nishma?", "en": "Hello, how's it going?"},
             {"he": "הַכֹּל בְּסֵדֶר, תּוֹדָה", "tr": "hakol beseder, toda", "en": "Everything's fine, thank you"},
-            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"},
+            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"}
+          ]
+        },
+        {
+          "id": "slang",
+          "title": "Slang",
+          "tip": "These are casual, for friends rather than formal situations. Aluf is also a general's rank in the army. Achoti is heard much less than achi.",
+          "words": [
+            {"he": "אָחִי", "tr": "achi", "en": "bro (to a man)"},
+            {"he": "אַלּוּף", "tr": "aluf", "en": "champ (to a man)"},
+            {"he": "אֲחוֹתִי", "tr": "achoti", "en": "sis (to a woman)"},
+            {"he": "גֶּבֶר", "tr": "gever", "en": "dude (to a man)"},
+            {"he": "חַיִּים שֶׁלִּי", "tr": "chaim sheli", "en": "my life (affectionate)"},
+            {"he": "נְשָׁמָה שֶׁלִּי", "tr": "neshama sheli", "en": "my soul (affectionate)"},
+            {"he": "סַבָּבָּה", "tr": "sababa", "en": "cool, all good"},
+            {"he": "אַחְלָה", "tr": "achla", "en": "great"},
+            {"he": "יָאלְלָה", "tr": "yalla", "en": "come on, let's go"},
+            {"he": "אַשְׁכָּרָה", "tr": "ashkara", "en": "seriously, for real"},
+            {"he": "אֵין מַצָּב", "tr": "ein matzav", "en": "no way"},
+            {"he": "בָּלָגָן", "tr": "balagan", "en": "a mess, chaos"},
+            {"he": "סְתָם", "tr": "stam", "en": "just kidding"}
+          ],
+          "sentences": [
             {"he": "אַהְלָן, אָחִי", "tr": "ahlan, achi", "en": "Hi, bro"},
-            {"he": "מַה נִּשְׁמַע, אַלּוּף?", "tr": "ma nishma, aluf?", "en": "How's it going, champ?"}
+            {"he": "מַה נִּשְׁמַע, אַלּוּף?", "tr": "ma nishma, aluf?", "en": "How's it going, champ?"},
+            {"he": "סַבָּבָּה, אָחִי", "tr": "sababa, achi", "en": "Cool, bro"},
+            {"he": "יָאלְלָה, גֶּבֶר", "tr": "yalla, gever", "en": "Come on, dude"},
+            {"he": "אַחְלָה קָפֶה", "tr": "achla kafe", "en": "Great coffee"}
           ]
         },
         {
