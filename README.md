@@ -1,4 +1,4 @@
-# Davar Hebrew
+# דבר
 
 A small web app for learning modern, conversational Hebrew. No server, no accounts, no build step.
 
@@ -8,6 +8,10 @@ A small web app for learning modern, conversational Hebrew. No server, no accoun
 2. Unzip this project. Choose **Add file > Upload files** and upload everything inside the folder, keeping the `audio` and `scripts` folders.
 3. Open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 4. After a minute or two the site is at `https://YOUR-NAME.github.io/YOUR-REPO/`.
+
+## Conversations
+
+`chat.js` holds the profile, the practice conversations and the leaderboard. The other people are made up in the browser, and the profile is saved only on the learner's device.
 
 ## Add lessons
 

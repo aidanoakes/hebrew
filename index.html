@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Davar Hebrew</title>
+<title>דבר</title>
 <meta name="claude:search" content="Davar is a small language-learning app for modern conversational Hebrew. Learners work through short lessons: the alphabet, greetings, the café and getting around the city. Exercises include multiple choice, listening, matching pairs and building sentences, with points and a daily streak.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}h1,h2{line-height:1.1}
 <main id="home">
 <style>
 .hero{background:var(--red);color:#fff;padding-block:22px 20px}
-.hero h1 span{margin-left:.3em}
+
 .stats{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:14px;align-items:center}
 .stats b{font-size:22px;font-weight:800}
 .stats button{margin-inline-start:auto;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
@@ -42,12 +42,31 @@ summary small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}
 .st:disabled{cursor:default;color:var(--mute)}
 #map{padding-bottom:40px}
 </style>
-<header class="hero"><div class="w"><h1>Davar<span lang="he">דָּבָר</span></h1></div></header>
+<header class="hero"><div class="w"><h1><span lang="he">דבר</span></h1></div></header>
 <div class="w"><div class="stats"><span><b id="streak">0</b> day streak</span><span><b id="xp">0</b> points</span><button id="set" aria-expanded="false" aria-controls="opts">Settings</button></div>
 <div class="opts" id="opts" hidden><label><input type="checkbox" id="nikud">Show vowel dots (nikud)</label><label><input type="checkbox" id="tr">Show pronunciation in English letters</label><label><input type="checkbox" id="snd">Sound and listening exercises</label><p id="voice"></p><button id="reset">Reset my progress</button></div>
 <button class="big" id="cont"></button>
 <button class="big" id="practice" hidden>Practise words you missed</button>
+<nav class="more"><button id="talk">Conversations</button><button id="who">My profile</button><button id="rank">Leaderboard</button></nav>
 <div id="map"></div></div></main>
+
+<main id="social" hidden>
+<style>
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.more button{flex:1 0 auto;background:var(--soft);border-radius:12px;padding:10px 8px;font-weight:700;font-size:15px}
+#social{padding-bottom:40px}#social h2{font-size:24px;margin-block:8px}#social h3{margin-block:14px 10px}
+#leave{text-decoration:underline;padding:0;margin-top:10px}.mute{color:var(--mute);margin-bottom:12px}
+#pf label{display:block;margin-bottom:12px;font-weight:500}
+#pf input,#pf select{display:block;width:100%;min-height:46px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--rule);border-radius:10px;padding:8px;margin-top:4px}
+.row{display:block;width:100%;text-align:left;border:2px solid var(--rule);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.row small{display:block;color:var(--mute)}.row.say{text-align:right}.row.say small{text-align:right}.row.no{background:var(--bad);border-color:#c8202f}
+.bub{display:block;width:fit-content;max-width:88%;text-align:right;background:var(--soft);border-radius:14px;padding:8px 14px;margin:0 auto 10px 0}
+.bub.mine{background:var(--good);margin:0 0 10px auto}
+.row [lang=he],.bub [lang=he]{display:block;font-size:23px;unicode-bidi:plaintext}
+.bub small,.bub em{display:block;font-size:14px;color:var(--mute);text-align:left}
+#social ol{padding:0;list-style-position:inside}#social li{padding:12px;border-bottom:1px solid var(--rule)}#social li b{float:right}#social li.me{background:var(--sun);color:#191b22;border-radius:10px}
+</style>
+<div class="w"><button id="leave">Back home</button><div id="social-body"></div></div>
+</main>
 
 <main id="lesson" hidden>
 <style>
@@ -110,7 +129,7 @@ const steps=lessons.flatMap(stepsOf);
 const isDone=s=>!!(P.done[s.id]||P.done[s.unit.id]);
 const nextStep=()=>steps.find(s=>!isDone(s));
 function home(){
-  $('lesson').hidden=true;$('home').hidden=false;
+  $('lesson').hidden=true;$('social').hidden=true;$('home').hidden=false;
   $('streak').textContent=(P.last===day()||P.last===day(-1))?P.streak:0;$('xp').textContent=P.xp;
   $('practice').hidden=Object.keys(P.miss).length<1;
   const nx=nextStep();
@@ -229,6 +248,7 @@ $('practice').onclick=()=>{
 $('set').onclick=()=>{const o=$('opts');o.hidden=!o.hidden;$('set').setAttribute('aria-expanded',!o.hidden)};
 for(const k of['nikud','tr','snd']){$(k).checked=P[k];$(k).onchange=e=>{P[k]=e.target.checked;save();home()}}
 let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Tap again to erase everything';return}sure=false;$('reset').textContent='Reset my progress';P={...fresh(),nikud:P.nikud,tr:P.tr,snd:P.snd};save();home()};
+window.DAVAR={P:()=>P,save,say,he,esc,shuffle,home};
 findVoice();home();
 }
-</script></body></html>
+</script><script src="chat.js"></script></body></html>
