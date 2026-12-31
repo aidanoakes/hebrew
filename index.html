@@ -21,31 +21,31 @@ h1,h2,h3,p{margin:0}h1,h2{line-height:1.1}
 </style></head><body>
 <main id="home">
 <style>
-.hero{background:var(--red);color:#fff;overflow:hidden}
-.hero h1{font-size:44px;font-weight:800;padding-top:26px}.hero h1 span{margin-left:.3em}
-.hero p{font-size:17px;max-width:34ch;margin-top:6px}
-.hero svg{display:block;width:100%;height:auto;margin-top:12px}
+.hero{background:var(--red);color:#fff;padding-block:22px 20px}
+.hero h1{font-size:36px;font-weight:800}.hero h1 span{margin-left:.3em}
 .stats{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:14px;align-items:center}
 .stats b{font-size:22px;font-weight:800}
 .stats button{margin-inline-start:auto;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
 .opts{background:var(--soft);border-radius:12px;padding:8px 16px 14px;margin-bottom:12px}
 .opts label{display:flex;gap:12px;align-items:center;min-height:44px}.opts input{width:22px;height:22px;accent-color:var(--blue)}
 .opts p{color:var(--mute);font-size:14px}.opts button{text-decoration:underline;padding:0}
-.line{--c:var(--red);padding-block:18px 26px}
-.line h2{background:var(--c);color:#fff;font-size:22px;font-weight:700;border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;gap:12px}
-.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:start;min-height:72px;padding:0;position:relative}
-.st::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:var(--c)}
-.st:last-child::before{bottom:50%}
-.dot{position:relative;width:36px;height:36px;margin-left:4px;border-radius:50%;border:6px solid var(--c);background:var(--bg);display:grid;place-items:center}
-.st.done .dot{background:var(--c)}.dot svg{width:20px}
-.st.next .dot{background:var(--sun)}
-.st strong{display:block;font-size:18px;font-weight:700}.st small{font-size:14px;color:var(--mute)}
-.st:disabled{cursor:default}.st:disabled strong{color:var(--mute);font-weight:500}
+#cont{background:var(--red);color:#fff;text-align:left;margin-block:4px 10px;padding-block:16px}
+#cont small{display:block;font-weight:400}#cont span{font-size:22px}
+#practice{background:var(--soft);color:var(--ink);margin-bottom:10px}
+details{--c:var(--red);border-bottom:1px solid var(--rule)}
+summary{display:flex;gap:12px;align-items:center;min-height:62px;cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+summary small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}
+.st{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:start;min-height:52px;padding:4px 0 4px 26px}
+.st small{font-size:14px;color:var(--mute);white-space:nowrap}.st.next{font-weight:700}
+.st:disabled{cursor:default;color:var(--mute)}
+#map{padding-bottom:40px}
 </style>
-<header class="hero"><div class="w"><h1>Kav<span lang="he">קַו</span></h1><p>Everyday Hebrew, one stop at a time.</p></div>
-<svg viewBox="0 0 720 190" aria-hidden="true"><circle cx="575" cy="62" r="40" fill="#ffcf33"/><path d="M0 150V92h52V62h58v40h44V48h70v62h48V78h64v72zM430 150V96h50V70h54v40h60V84h62v24h64v42z" fill="#971320"/><path d="M0 30H720" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M300 74l22-22 22 22M306 30h34" stroke="#191b22" stroke-width="4" fill="none"/><path d="M322 52V31" stroke="#191b22" stroke-width="4"/><path d="M132 74H556q34 0 34 36v44H98v-44q0-36 34-36z" fill="#fff"/><path d="M98 136h492v18H98z" fill="#1257b8"/><g fill="#191b22"><path d="M108 90q6-6 16-6h28v38h-44zM536 84h28q10 0 16 6v32h-44z"/><rect x="166" y="84" width="60" height="38" rx="4"/><rect x="290" y="84" width="60" height="38" rx="4"/><rect x="414" y="84" width="60" height="38" rx="4"/></g><g fill="none" stroke="#191b22" stroke-width="3"><path d="M238 84h40v66h-40zM258 84v66M362 84h40v66h-40zM382 84v66M486 84h38v66h-38z"/></g><g fill="#ffcf33"><circle cx="186" cy="104" r="8"/><path d="M174 122q12-18 24 0z"/><circle cx="326" cy="104" r="8"/><path d="M314 122q12-18 24 0z"/></g><g fill="#191b22"><circle cx="170" cy="158" r="12"/><circle cx="210" cy="158" r="12"/><circle cx="478" cy="158" r="12"/><circle cx="518" cy="158" r="12"/></g><path d="M0 171H720V190H0z" fill="#191b22"/></svg></header>
+<header class="hero"><div class="w"><h1>Kav<span lang="he">קַו</span></h1></div></header>
 <div class="w"><div class="stats"><span><b id="streak">0</b> day streak</span><span><b id="xp">0</b> points</span><button id="set" aria-expanded="false" aria-controls="opts">Settings</button></div>
 <div class="opts" id="opts" hidden><label><input type="checkbox" id="nikud">Show vowel dots (nikud)</label><label><input type="checkbox" id="tr">Show pronunciation in English letters</label><label><input type="checkbox" id="snd">Sound and listening exercises</label><p id="voice"></p><button id="reset">Reset my progress</button></div>
+<button class="big" id="cont"></button>
 <button class="big" id="practice" hidden>Practise words you missed</button>
 <div id="map"></div></div></main>
 
@@ -66,6 +66,7 @@ h1,h2,h3,p{margin:0}h1,h2{line-height:1.1}
 .ans,.bank{display:flex;flex-wrap:wrap;gap:8px;direction:rtl}.ans{min-height:84px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:20px}.tile{min-height:52px;padding:4px 14px}.bank .used{visibility:hidden}
 .new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;border-bottom:1px solid var(--rule);padding:8px 2px;text-align:start}
 .new [lang=he]{font-size:29px;line-height:1.5;text-align:start}.new small{display:block;color:var(--mute);font-size:15px}
+.new1{text-align:center}.new1 p{font-size:24px;font-weight:700;margin-block:4px}.new1 small{display:block;color:var(--mute)}
 .tip{background:var(--sun);color:#191b22;border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .foot{position:sticky;bottom:0;background:var(--bg);padding-block:12px max(14px,env(safe-area-inset-bottom))}.foot.ok{background:var(--good)}.foot.no{background:var(--bad)}
 #fb{margin-bottom:10px}#fb strong{display:block;font-size:19px}#fb [lang=he]{font-size:23px;display:block;text-align:left}
@@ -73,7 +74,7 @@ h1,h2,h3,p{margin:0}h1,h2{line-height:1.1}
 </style>
 <div class="w top"><button id="quit" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><i id="prog"></i></div></div>
 <div class="w" id="stage"></div>
-<div class="foot" id="foot"><div class="w"><div id="fb" role="status"></div><button class="big" id="go">Continue</button></div></div>
+<div class="foot" id="foot"><div class="w"><div id="fb" role="status"></div><button class="big" id="go">Continue</button><button id="back" hidden style="width:100%;margin-top:4px">Back home</button></div></div>
 </main>
 <script src="course.js"></script><script src="audio/index.js"></script>
 <script>
@@ -101,39 +102,61 @@ function say(w){ if(!canSay(w))return; const t=said(w);
 function showVoice(){ $('voice').textContent=Object.keys(FILES).length?'Playing the recorded voice.':voice?'Playing this device\u2019s Hebrew voice.':'This device has no Hebrew voice, so listening exercises are skipped until audio files are added.' }
 try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}
 
+// Each lesson is split into small steps: a few new words, then its sentences.
+const chunk=a=>{const n=Math.ceil(a.length/3),out=[];let i=0;for(let k=0;k<n;k++){const s=Math.ceil((a.length-i)/(n-k));out.push(a.slice(i,i+=s))}return out};
+const stepsOf=l=>[...chunk(l.words).map((words,i)=>({id:l.id+':'+i,words})),...(l.sentences?[{id:l.id+':s',words:l.words,talk:true}]:[])]
+  .map((s,i,all)=>({...l,...s,unit:l,n:i+1,of:all.length}));
+const steps=lessons.flatMap(stepsOf);
+const isDone=s=>!!(P.done[s.id]||P.done[s.unit.id]);
+const nextStep=()=>steps.find(s=>!isDone(s));
 function home(){
   $('lesson').hidden=true;$('home').hidden=false;
   $('streak').textContent=(P.last===day()||P.last===day(-1))?P.streak:0;$('xp').textContent=P.xp;
   $('practice').hidden=Object.keys(P.miss).length<1;
-  const nx=lessons.find(l=>!P.done[l.id]);
-  $('map').innerHTML=COURSE.lines.map(l=>`<section class="line" style="--c:var(--${l.color})"><h2><span>${esc(l.name)}</span><span lang="he">${he(l.he)}</span></h2>${l.lessons.map((x,i)=>{
-    const d=P.done[x.id],open=d||l.open||i===0||P.done[l.lessons[i-1].id];
-    return `<button class="st ${d?'done':x.id===nx?.id?'next':''}" data-id="${x.id}" ${open?'':'disabled'}><span class="dot">${d?'<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 10l4 5 8-10"/></svg>':''}</span><span><strong>${esc(x.title)}</strong><small>${d?'Done, tap to repeat':open?x.words.length+' new '+(x.kind?'letters':'words'):'Finish the stop above first'}</small></span></button>`}).join('')}</section>`).join('');
+  const nx=nextStep();
+  $('cont').hidden=!nx;
+  if(nx)$('cont').innerHTML=`<small>${P.xp?'Continue':'Start here'}</small><span>${esc(nx.unit.title)}</span><small>Step ${nx.n} of ${nx.of}</small>`;
+  $('map').innerHTML=COURSE.lines.map(l=>{
+    const mine=steps.filter(s=>l.lessons.some(x=>x.id===s.unit.id)),done=l.lessons.filter(x=>stepsOf(x).every(s=>isDone({...s}))).length;
+    return `<details style="--c:var(--${l.color})" ${nx&&mine.some(s=>s.id===nx.id)?'open':''}><summary>${esc(l.name)}<small>${done} of ${l.lessons.length}</small></summary>${l.lessons.map(x=>{
+      const own=stepsOf(x),k=own.filter(isDone).length,first=steps.findIndex(s=>s.unit.id===x.id);
+      const open=l.open||k>0||first===0||isDone(steps[first-1])||x.id===nx?.unit.id;
+      return `<button class="st ${x.id===nx?.unit.id?'next':''}" data-id="${x.id}" ${open?'':'disabled'}><span>${esc(x.title)}</span><small>${k===own.length?'✓ Done':k?k+' of '+own.length:open?'':'Later'}</small></button>`}).join('')}</details>`}).join('');
 }
 const icon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8q4 4 0 8M18.5 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 // Wrong options never share a spelling or meaning with the right one.
-function others(w,pool,n){const out=[];for(const o of shuffle(pool)){if([w,...out].every(x=>bare(x.he)!==bare(o.he)&&x.en!==o.en))out.push(o);if(out.length===n)break}return out}
+function others(w,pool,n){const out=[];if(n<1)return out;for(const o of shuffle(pool)){if([w,...out].every(x=>bare(x.he)!==bare(o.he)&&x.en!==o.en))out.push(o);if(out.length===n)break}return out}
 
 let Q=[],total=0,cur=null,right=0,first=0,tries=0,L=null,step='';
-function build(l){
-  const letters=l.kind==='letters', upto=lessons.findIndex(x=>x.id===l.id);
-  const pool=letters?l.words:[...l.words,...lessons.slice(0,Math.max(upto,0)).filter(x=>!x.kind).flatMap(x=>x.words)];
+function build(s){
+  const letters=s.kind==='letters', upto=lessons.findIndex(x=>x.id===s.unit.id);
+  const known=lessons.slice(0,upto).filter(x=>!x.kind).flatMap(x=>x.words);
+  const pool=letters?s.unit.words:[...s.unit.words,...known];
   const wide=pool.length<6?allWords:pool, q=[];
-  shuffle(l.words).forEach((w,i)=>q.push({t:'read',w,pool:wide}));
-  shuffle(l.words).forEach((w,i)=>q.push({t:i%2&&canSay(w)?'hear':'pick',w,pool:wide}));
-  const set=[];for(const w of shuffle(l.words))if(set.length<4&&set.every(x=>bare(x.he)!==bare(w.he)))set.push(w);
-  if(set.length>2)q.push({t:'match',set});
-  shuffle(l.sentences||[]).forEach(s=>q.push({t:'order',w:s,pool:wide}));
+  if(s.talk){
+    const set=shuffle(s.words).filter((w,i,a)=>a.findIndex(x=>bare(x.he)===bare(w.he))===i).slice(0,4);
+    q.push({t:'match',set});
+    s.sentences.forEach((w,i)=>q.push({t:'teach',w,sentence:true,tip:!i},{t:'order',w,pool:wide,extra:1}));
+    return q;
+  }
+  const w=s.words;
+  // Meet a word, meet another, then answer; the choices grow from two to four.
+  w.forEach((x,i)=>{q.push({t:'teach',w:x});if(i)q.push({t:'read',w:w[i-1],pool:wide,size:i===1?2:3,near:w})});
+  q.push({t:'read',w:w[w.length-1],pool:wide,size:3,near:w});
+  shuffle(w).forEach((x,i)=>q.push({t:i%2&&canSay(x)?'hear':'pick',w:x,pool:wide,size:4}));
+  if(w.length>2)q.push({t:'match',set:w.filter((x,i)=>w.findIndex(y=>bare(y.he)===bare(x.he))===i)});
   return q;
 }
 function start(l){
   L=l;Q=l.queue||build(l);total=Q.length;right=first=tries=0;cur=null;
   $('home').hidden=true;$('lesson').hidden=false;$('prog').style.background=`var(--${l.color||'blue'})`;scrollTo(0,0);
-  if(l.practice)return next();
-  step='intro';progress();foot();
-  $('stage').innerHTML=`<h2>${esc(l.title)}</h2><p class="tip">${esc(l.tip)}</p>`+l.words.map((w,i)=>`<button class="new" data-i="${i}"><span lang="he">${he(w.he)}</span><span>${esc(w.en)}<small>${esc(w.note||(P.tr?w.tr:''))}</small></span></button>`).join('');
-  $('stage').onclick=e=>{const b=e.target.closest('.new');if(b)say(l.words[b.dataset.i])};
-  $('go').textContent='Start';$('go').disabled=false;
+  next();
+}
+function teach(){
+  const {w}=cur,S=$('stage'),letter=!!w.say;
+  step='intro';$('go').textContent='Got it';$('go').disabled=false;
+  S.innerHTML=`<h2>${cur.sentence?'Now put them together':letter?'New letter':'New word'}</h2>${heCard(w,true)}<div class="new1"><p>${esc(w.en)}</p><small>${esc(w.note||(P.tr?w.tr:''))}</small></div>${cur.tip?`<p class="tip" style="margin-top:20px">${esc(L.tip)}</p>`:''}`;
+  S.onclick=e=>{if(e.target.closest('#hear'))say(w)};say(w);
 }
 function progress(){const p=total?Math.round(right/total*100):0;$('prog').style.width=p+'%';$('prog').parentNode.setAttribute('aria-valuenow',p)}
 function foot(c='',h=''){$('foot').className='foot '+c;$('fb').innerHTML=h}
@@ -141,9 +164,11 @@ const heCard=(w,hide)=>`<button class="play" id="hear" ${canSay(w)?'':'tabindex=
 function next(){
   progress();foot();if(!Q.length)return finish();
   cur=Q.shift();step='ask';$('go').textContent='Check';$('go').disabled=true;const {t,w}=cur,S=$('stage');scrollTo(0,0);
+  if(t==='teach')return teach();
   if(t==='match')return match();
   if(t==='order')return order();
-  const opts=shuffle([w,...others(w,cur.pool,3)]),inHe=t!=='read',letter=!!w.say;
+  const n=(cur.size||4)-1,near=cur.near?others(w,cur.near,n):[];
+  const opts=shuffle([w,...near,...others(w,cur.pool.filter(o=>near.every(x=>bare(x.he)!==bare(o.he)&&x.en!==o.en)),n-near.length)]),inHe=t!=='read',letter=!!w.say;
   S.innerHTML=(t==='read'?`<h2>${letter?'Which letter is this?':'What does this mean?'}</h2>${heCard(w,letter)}`:
     t==='hear'?`<h2>What do you hear?</h2><button class="play" id="hear" aria-label="Play again">${icon}Play again</button>`:
     `<h2>${letter?'Find the letter '+esc(w.en):'How do you say \u201c'+esc(w.en)+'\u201d?'}</h2>`)+
@@ -155,7 +180,7 @@ function next(){
 }
 function order(){
   const {w}=cur,S=$('stage'),parts=w.he.replace(/[.,?!]/g,'').split(' '),b=parts.map(bare);
-  const extra=[];for(const o of shuffle(cur.pool)){const x=o.he.replace(/[.,?!]/g,'');if(!x.includes(' ')&&![...b,...extra.map(bare)].includes(bare(x)))extra.push(x);if(extra.length===3)break}
+  const extra=[];for(const o of shuffle(cur.pool)){const x=o.he.replace(/[.,?!]/g,'');if(!x.includes(' ')&&![...b,...extra.map(bare)].includes(bare(x)))extra.push(x);if(extra.length===(cur.extra||3))break}
   const tiles=shuffle([...parts,...extra]);let picked=[];
   S.innerHTML=`<h2>${esc(w.en)}</h2><p style="color:var(--mute);margin-bottom:14px">Tap the words in order, right to left.</p><div class="ans" id="ans" aria-label="Your answer"></div><div class="bank" id="bank"></div>`;
   const draw=()=>{$('ans').innerHTML=picked.map((i,n)=>`<button class="tile" lang="he" data-n="${n}">${he(tiles[i])}</button>`).join('');
@@ -178,11 +203,12 @@ function finish(){
   step='end';const gain=10+first;P.xp+=gain;
   if(P.last!==day()){P.streak=P.last===day(-1)?P.streak+1:1;P.last=day()}
   if(!L.practice)P.done[L.id]=1;save();$('stage').onclick=null;
-  $('stage').innerHTML=`<div class="end"><h2>${L.practice?'Practice done':'You reached '+esc(L.title)}</h2><b>+${gain}</b><p>points. ${tries?Math.round(first/tries*100):100}% right first time.</p></div>`;$('go').textContent='Back to the map';$('go').disabled=false;
+  const more=!L.practice&&nextStep();$('back').hidden=!more;
+  $('stage').innerHTML=`<div class="end"><h2>${L.practice?'Practice done':'Nice, step done'}</h2><b>+${gain}</b><p>points. ${tries?Math.round(first/tries*100):100}% right first time.</p></div>`;$('go').textContent=more?'Keep going':'Back home';$('go').disabled=false;
 }
 $('go').onclick=()=>{
-  if(step==='end')return home();
-  if(step==='intro')return next();
+  if(step==='end'){const more=!L.practice&&nextStep();$('back').hidden=true;return more?start(more):home()}
+  if(step==='intro'){right++;return next()}
   if(step==='shown')return next();
   if(!cur.check){right++;return next()}
   const ok=cur.check(),w=cur.w,k=said(w);step='shown';
@@ -192,8 +218,9 @@ $('go').onclick=()=>{
   foot(ok?'ok':'no',`<strong>${ok?'Correct':'Not quite'}</strong><span lang="he">${he(w.he)}</span>${esc((w.say?'':w.tr+': ')+w.en)}`);
   if(cur.t!=='read')say(w);$('go').textContent='Continue';
 };
-$('quit').onclick=home;
-$('map').onclick=e=>{const b=e.target.closest('.st');if(b&&!b.disabled)start(lessons.find(l=>l.id===b.dataset.id))};
+$('quit').onclick=$('back').onclick=()=>{$('back').hidden=true;home()};
+$('cont').onclick=()=>start(nextStep());
+$('map').onclick=e=>{const b=e.target.closest('.st');if(b&&!b.disabled){const own=steps.filter(s=>s.unit.id===b.dataset.id);start(own.find(s=>!isDone(s))||own[0])}};
 $('practice').onclick=()=>{
   const items=lessons.flatMap(l=>[...l.words.map(w=>({w,l})),...(l.sentences||[]).map(w=>({w,l,s:1}))]).filter(x=>P.miss[said(x.w)]);
   if(!items.length){P.miss={};save();return home()}

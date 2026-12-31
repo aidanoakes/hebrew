@@ -2,6 +2,229 @@ window.COURSE = {
   "title": "Kav",
   "lines": [
     {
+      "name": "Saying hello",
+      "he": "שָׁלוֹם",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "First words",
+          "tip": "Slicha does two jobs: sorry, and excuse me.",
+          "words": [
+            {"he": "שָׁלוֹם", "tr": "shalom", "en": "hello"},
+            {"he": "תּוֹדָה", "tr": "toda", "en": "thank you"},
+            {"he": "כֵּן", "tr": "ken", "en": "yes"},
+            {"he": "לֹא", "tr": "lo", "en": "no"},
+            {"he": "בְּבַקָּשָׁה", "tr": "bevakasha", "en": "please"},
+            {"he": "סְלִיחָה", "tr": "slicha", "en": "excuse me"}
+          ],
+          "sentences": [
+            {"he": "כֵּן, תּוֹדָה", "tr": "ken, toda", "en": "Yes, thank you"},
+            {"he": "לֹא, תּוֹדָה", "tr": "lo, toda", "en": "No, thank you"},
+            {"he": "כֵּן, בְּבַקָּשָׁה", "tr": "ken, bevakasha", "en": "Yes, please"}
+          ]
+        },
+        {
+          "id": "greet",
+          "title": "Greetings",
+          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is.",
+          "words": [
+            {"he": "בּוֹקֶר טוֹב", "tr": "boker tov", "en": "good morning"},
+            {"he": "עֶרֶב טוֹב", "tr": "erev tov", "en": "good evening"},
+            {"he": "לַיְלָה טוֹב", "tr": "laila tov", "en": "good night"},
+            {"he": "מַה נִּשְׁמַע?", "tr": "ma nishma?", "en": "how's it going?"},
+            {"he": "הַכֹּל בְּסֵדֶר", "tr": "hakol beseder", "en": "everything's fine"},
+            {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"}
+          ],
+          "sentences": [
+            {"he": "שָׁלוֹם, מַה נִּשְׁמַע?", "tr": "shalom, ma nishma?", "en": "Hello, how's it going?"},
+            {"he": "הַכֹּל בְּסֵדֶר, תּוֹדָה", "tr": "hakol beseder, toda", "en": "Everything's fine, thank you"},
+            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"}
+          ]
+        },
+        {
+          "id": "people",
+          "title": "I, you, he, she",
+          "tip": "Hebrew has no word for am, is or are. Ani Dani is simply: I Dani. The word for you depends on who you are talking to.",
+          "words": [
+            {"he": "אֲנִי", "tr": "ani", "en": "I"},
+            {"he": "אַתָּה", "tr": "ata", "en": "you (to a man)"},
+            {"he": "אַתְּ", "tr": "at", "en": "you (to a woman)"},
+            {"he": "הוּא", "tr": "hu", "en": "he"},
+            {"he": "הִיא", "tr": "hi", "en": "she"},
+            {"he": "מִי", "tr": "mi", "en": "who"}
+          ],
+          "sentences": [
+            {"he": "אֲנִי דָּנִי", "tr": "ani Dani", "en": "I am Dani"},
+            {"he": "הִיא נֹעָה", "tr": "hi No'a", "en": "She is Noa"},
+            {"he": "מִי אַתָּה?", "tr": "mi ata?", "en": "Who are you? (to a man)"},
+            {"he": "מִי הִיא?", "tr": "mi hi?", "en": "Who is she?"}
+          ]
+        },
+        {
+          "id": "names",
+          "title": "Meeting someone",
+          "tip": "Korim li means: they call me. Verbs change with the speaker, so a man says gar and a woman says gara.",
+          "words": [
+            {"he": "אֵיךְ", "tr": "eich", "en": "how"},
+            {"he": "קוֹרְאִים לִי", "tr": "kor'im li", "en": "my name is"},
+            {"he": "נָעִים מְאוֹד", "tr": "na'im me'od", "en": "nice to meet you"},
+            {"he": "מֵאֵיפֹה", "tr": "me'eifo", "en": "from where"},
+            {"he": "גָּר", "tr": "gar", "en": "live (man speaking)"},
+            {"he": "גָּרָה", "tr": "gara", "en": "live (woman speaking)"}
+          ],
+          "sentences": [
+            {"he": "קוֹרְאִים לִי נֹעָה, נָעִים מְאוֹד", "tr": "kor'im li No'a, na'im me'od", "en": "My name is Noa, nice to meet you"},
+            {"he": "אֵיךְ קוֹרְאִים לְךָ?", "tr": "eich kor'im lecha?", "en": "What's your name? (to a man)"},
+            {"he": "מֵאֵיפֹה אַתָּה?", "tr": "me'eifo ata?", "en": "Where are you from? (to a man)"},
+            {"he": "אֲנִי גָּר בְּתֵל אָבִיב", "tr": "ani gar be-Tel Aviv", "en": "I live in Tel Aviv (man speaking)"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "At the café",
+      "he": "בֵּית קָפֶה",
+      "color": "purple",
+      "lessons": [
+        {
+          "id": "cafe",
+          "title": "On the table",
+          "tip": "Hebrew has no word for a or an. Kafe means coffee, or a coffee.",
+          "words": [
+            {"he": "קָפֶה", "tr": "kafe", "en": "coffee"},
+            {"he": "תֵּה", "tr": "te", "en": "tea"},
+            {"he": "מַיִם", "tr": "mayim", "en": "water"},
+            {"he": "חָלָב", "tr": "chalav", "en": "milk"},
+            {"he": "סוּכָּר", "tr": "sukar", "en": "sugar"},
+            {"he": "לֶחֶם", "tr": "lechem", "en": "bread"}
+          ],
+          "sentences": [
+            {"he": "קָפֶה, בְּבַקָּשָׁה", "tr": "kafe, bevakasha", "en": "Coffee, please", "alt": ["בְּבַקָּשָׁה קָפֶה"]},
+            {"he": "מַיִם, בְּבַקָּשָׁה", "tr": "mayim, bevakasha", "en": "Water, please", "alt": ["בְּבַקָּשָׁה מַיִם"]},
+            {"he": "לֹא, תֵּה, בְּבַקָּשָׁה", "tr": "lo, te, bevakasha", "en": "No, tea, please", "alt": ["לֹא בְּבַקָּשָׁה תֵּה"]}
+          ]
+        },
+        {
+          "id": "want",
+          "title": "I want",
+          "tip": "Rotze and rotza look identical without vowel dots. The reader works out which from who is speaking.",
+          "words": [
+            {"he": "רוֹצֶה", "tr": "rotze", "en": "want (man speaking)"},
+            {"he": "רוֹצָה", "tr": "rotza", "en": "want (woman speaking)"},
+            {"he": "עִם", "tr": "im", "en": "with"},
+            {"he": "בְּלִי", "tr": "bli", "en": "without"},
+            {"he": "גַּם", "tr": "gam", "en": "also"}
+          ],
+          "sentences": [
+            {"he": "אֲנִי רוֹצֶה קָפֶה", "tr": "ani rotze kafe", "en": "I want coffee (man speaking)"},
+            {"he": "אֲנִי רוֹצָה תֵּה עִם חָלָב", "tr": "ani rotza te im chalav", "en": "I want tea with milk (woman speaking)"},
+            {"he": "אֲנִי רוֹצֶה קָפֶה בְּלִי סוּכָּר", "tr": "ani rotze kafe bli sukar", "en": "I want coffee without sugar (man speaking)"},
+            {
+              "he": "גַּם אֲנִי רוֹצָה מַיִם",
+              "tr": "gam ani rotza mayim",
+              "en": "I also want water (woman speaking)",
+              "alt": ["אֲנִי גַּם רוֹצָה מַיִם", "אֲנִי רוֹצָה גַּם מַיִם"]
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "title": "Order and pay",
+          "tip": "Efshar means possible. Put it before almost anything to ask for it politely.",
+          "words": [
+            {"he": "אֶפְשָׁר", "tr": "efshar", "en": "can I have"},
+            {"he": "חֶשְׁבּוֹן", "tr": "cheshbon", "en": "bill"},
+            {"he": "כַּמָּה", "tr": "kama", "en": "how much"},
+            {"he": "זֶה", "tr": "ze", "en": "this"},
+            {"he": "עוֹלֶה", "tr": "ole", "en": "costs"},
+            {"he": "טָעִים", "tr": "ta'im", "en": "tasty"}
+          ],
+          "sentences": [
+            {
+              "he": "אֶפְשָׁר חֶשְׁבּוֹן, בְּבַקָּשָׁה?",
+              "tr": "efshar cheshbon, bevakasha?",
+              "en": "Can I have the bill, please?",
+              "alt": ["בְּבַקָּשָׁה אֶפְשָׁר חֶשְׁבּוֹן", "אֶפְשָׁר בְּבַקָּשָׁה חֶשְׁבּוֹן"]
+            },
+            {"he": "כַּמָּה זֶה עוֹלֶה?", "tr": "kama ze ole?", "en": "How much does this cost?"},
+            {"he": "זֶה טָעִים", "tr": "ze ta'im", "en": "This is tasty"},
+            {"he": "אֶפְשָׁר קָפֶה עִם חָלָב?", "tr": "efshar kafe im chalav?", "en": "Can I have coffee with milk?"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Around the city",
+      "he": "בָּעִיר",
+      "color": "teal",
+      "lessons": [
+        {
+          "id": "where",
+          "title": "Where is it?",
+          "tip": "Ha- on the front of a word means the: malon is hotel, hamalon is the hotel.",
+          "words": [
+            {"he": "אֵיפֹה", "tr": "eifo", "en": "where"},
+            {"he": "הַתַּחֲנָה", "tr": "hatachana", "en": "the station"},
+            {"he": "הַשֵּׁירוּתִים", "tr": "hasherutim", "en": "the toilets"},
+            {"he": "הַמָּלוֹן", "tr": "hamalon", "en": "the hotel"},
+            {"he": "פֹּה", "tr": "po", "en": "here"},
+            {"he": "שָׁם", "tr": "sham", "en": "there"}
+          ],
+          "sentences": [
+            {"he": "סְלִיחָה, אֵיפֹה הַתַּחֲנָה?", "tr": "slicha, eifo hatachana?", "en": "Excuse me, where is the station?"},
+            {"he": "אֵיפֹה הַשֵּׁירוּתִים?", "tr": "eifo hasherutim?", "en": "Where are the toilets?"},
+            {"he": "הַמָּלוֹן שָׁם", "tr": "hamalon sham", "en": "The hotel is there", "alt": ["שָׁם הַמָּלוֹן"]},
+            {"he": "הַתַּחֲנָה פֹּה", "tr": "hatachana po", "en": "The station is here", "alt": ["פֹּה הַתַּחֲנָה"]}
+          ]
+        },
+        {
+          "id": "ways",
+          "title": "Left and right",
+          "tip": "The -a ending on yamina and smola means towards: to the right, to the left.",
+          "words": [
+            {"he": "יָמִינָה", "tr": "yamina", "en": "to the right"},
+            {"he": "שְׂמֹאלָה", "tr": "smola", "en": "to the left"},
+            {"he": "יָשָׁר", "tr": "yashar", "en": "straight ahead"},
+            {"he": "וְאָז", "tr": "ve'az", "en": "and then"},
+            {"he": "הָאוֹטוֹבּוּס", "tr": "ha'otobus", "en": "the bus"},
+            {"he": "הָרַכֶּבֶת", "tr": "harakevet", "en": "the train"}
+          ],
+          "sentences": [
+            {"he": "יָשָׁר וְאָז יָמִינָה", "tr": "yashar ve'az yamina", "en": "Straight ahead and then to the right"},
+            {"he": "שְׂמֹאלָה וְאָז יָשָׁר", "tr": "smola ve'az yashar", "en": "To the left and then straight ahead"},
+            {"he": "אֵיפֹה הָאוֹטוֹבּוּס?", "tr": "eifo ha'otobus?", "en": "Where is the bus?"},
+            {"he": "סְלִיחָה, אֵיפֹה הָרַכֶּבֶת?", "tr": "slicha, eifo harakevet?", "en": "Excuse me, where is the train?"}
+          ]
+        },
+        {
+          "id": "speak",
+          "title": "I don't understand",
+          "tip": "Put lo before a verb to make it negative: ani mevin, ani lo mevin.",
+          "words": [
+            {"he": "מֵבִין", "tr": "mevin", "en": "understand (man speaking)"},
+            {"he": "מְבִינָה", "tr": "mevina", "en": "understand (woman speaking)"},
+            {"he": "מְדַבֵּר", "tr": "medaber", "en": "speak (man speaking)"},
+            {"he": "מְדַבֶּרֶת", "tr": "medaberet", "en": "speak (woman speaking)"},
+            {"he": "קְצָת", "tr": "ktsat", "en": "a little"},
+            {"he": "עִבְרִית", "tr": "ivrit", "en": "Hebrew"},
+            {"he": "אַנְגְּלִית", "tr": "anglit", "en": "English"}
+          ],
+          "sentences": [
+            {"he": "אֲנִי לֹא מֵבִין", "tr": "ani lo mevin", "en": "I don't understand (man speaking)"},
+            {"he": "אֲנִי לֹא מְבִינָה", "tr": "ani lo mevina", "en": "I don't understand (woman speaking)"},
+            {
+              "he": "אֲנִי מְדַבֵּר קְצָת עִבְרִית",
+              "tr": "ani medaber ktsat ivrit",
+              "en": "I speak a little Hebrew (man speaking)",
+              "alt": ["אֲנִי מְדַבֵּר עִבְרִית קְצָת"]
+            },
+            {"he": "אַתְּ מְדַבֶּרֶת אַנְגְּלִית?", "tr": "at medaberet anglit?", "en": "Do you speak English? (to a woman)"}
+          ]
+        }
+      ]
+    },
+    {
       "name": "From my lessons",
       "he": "הַשִּׁיעוּרִים שֶׁלִּי",
       "color": "orange",
@@ -251,229 +474,6 @@ window.COURSE = {
             {"he": "ן", "say": "נוּן סוֹפִית", "tr": "Final Nun", "en": "Final Nun", "note": "n"},
             {"he": "ף", "say": "פֵּא סוֹפִית", "tr": "Final Pe", "en": "Final Pe", "note": "f"},
             {"he": "ץ", "say": "צָדִי סוֹפִית", "tr": "Final Tsadi", "en": "Final Tsadi", "note": "ts"}
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Saying hello",
-      "he": "שָׁלוֹם",
-      "color": "blue",
-      "lessons": [
-        {
-          "id": "hello",
-          "title": "First words",
-          "tip": "Slicha does two jobs: sorry, and excuse me.",
-          "words": [
-            {"he": "שָׁלוֹם", "tr": "shalom", "en": "hello"},
-            {"he": "תּוֹדָה", "tr": "toda", "en": "thank you"},
-            {"he": "כֵּן", "tr": "ken", "en": "yes"},
-            {"he": "לֹא", "tr": "lo", "en": "no"},
-            {"he": "בְּבַקָּשָׁה", "tr": "bevakasha", "en": "please"},
-            {"he": "סְלִיחָה", "tr": "slicha", "en": "excuse me"}
-          ],
-          "sentences": [
-            {"he": "כֵּן, תּוֹדָה", "tr": "ken, toda", "en": "Yes, thank you"},
-            {"he": "לֹא, תּוֹדָה", "tr": "lo, toda", "en": "No, thank you"},
-            {"he": "כֵּן, בְּבַקָּשָׁה", "tr": "ken, bevakasha", "en": "Yes, please"}
-          ]
-        },
-        {
-          "id": "greet",
-          "title": "Greetings",
-          "tip": "Ma nishma literally means: what is heard? It is the everyday way to ask how someone is.",
-          "words": [
-            {"he": "בּוֹקֶר טוֹב", "tr": "boker tov", "en": "good morning"},
-            {"he": "עֶרֶב טוֹב", "tr": "erev tov", "en": "good evening"},
-            {"he": "לַיְלָה טוֹב", "tr": "laila tov", "en": "good night"},
-            {"he": "מַה נִּשְׁמַע?", "tr": "ma nishma?", "en": "how's it going?"},
-            {"he": "הַכֹּל בְּסֵדֶר", "tr": "hakol beseder", "en": "everything's fine"},
-            {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"}
-          ],
-          "sentences": [
-            {"he": "שָׁלוֹם, מַה נִּשְׁמַע?", "tr": "shalom, ma nishma?", "en": "Hello, how's it going?"},
-            {"he": "הַכֹּל בְּסֵדֶר, תּוֹדָה", "tr": "hakol beseder, toda", "en": "Everything's fine, thank you"},
-            {"he": "בּוֹקֶר טוֹב, מַה נִּשְׁמַע?", "tr": "boker tov, ma nishma?", "en": "Good morning, how's it going?"}
-          ]
-        },
-        {
-          "id": "people",
-          "title": "I, you, he, she",
-          "tip": "Hebrew has no word for am, is or are. Ani Dani is simply: I Dani. The word for you depends on who you are talking to.",
-          "words": [
-            {"he": "אֲנִי", "tr": "ani", "en": "I"},
-            {"he": "אַתָּה", "tr": "ata", "en": "you (to a man)"},
-            {"he": "אַתְּ", "tr": "at", "en": "you (to a woman)"},
-            {"he": "הוּא", "tr": "hu", "en": "he"},
-            {"he": "הִיא", "tr": "hi", "en": "she"},
-            {"he": "מִי", "tr": "mi", "en": "who"}
-          ],
-          "sentences": [
-            {"he": "אֲנִי דָּנִי", "tr": "ani Dani", "en": "I am Dani"},
-            {"he": "הִיא נֹעָה", "tr": "hi No'a", "en": "She is Noa"},
-            {"he": "מִי אַתָּה?", "tr": "mi ata?", "en": "Who are you? (to a man)"},
-            {"he": "מִי הִיא?", "tr": "mi hi?", "en": "Who is she?"}
-          ]
-        },
-        {
-          "id": "names",
-          "title": "Meeting someone",
-          "tip": "Korim li means: they call me. Verbs change with the speaker, so a man says gar and a woman says gara.",
-          "words": [
-            {"he": "אֵיךְ", "tr": "eich", "en": "how"},
-            {"he": "קוֹרְאִים לִי", "tr": "kor'im li", "en": "my name is"},
-            {"he": "נָעִים מְאוֹד", "tr": "na'im me'od", "en": "nice to meet you"},
-            {"he": "מֵאֵיפֹה", "tr": "me'eifo", "en": "from where"},
-            {"he": "גָּר", "tr": "gar", "en": "live (man speaking)"},
-            {"he": "גָּרָה", "tr": "gara", "en": "live (woman speaking)"}
-          ],
-          "sentences": [
-            {"he": "קוֹרְאִים לִי נֹעָה, נָעִים מְאוֹד", "tr": "kor'im li No'a, na'im me'od", "en": "My name is Noa, nice to meet you"},
-            {"he": "אֵיךְ קוֹרְאִים לְךָ?", "tr": "eich kor'im lecha?", "en": "What's your name? (to a man)"},
-            {"he": "מֵאֵיפֹה אַתָּה?", "tr": "me'eifo ata?", "en": "Where are you from? (to a man)"},
-            {"he": "אֲנִי גָּר בְּתֵל אָבִיב", "tr": "ani gar be-Tel Aviv", "en": "I live in Tel Aviv (man speaking)"}
-          ]
-        }
-      ]
-    },
-    {
-      "name": "At the café",
-      "he": "בֵּית קָפֶה",
-      "color": "purple",
-      "lessons": [
-        {
-          "id": "cafe",
-          "title": "On the table",
-          "tip": "Hebrew has no word for a or an. Kafe means coffee, or a coffee.",
-          "words": [
-            {"he": "קָפֶה", "tr": "kafe", "en": "coffee"},
-            {"he": "תֵּה", "tr": "te", "en": "tea"},
-            {"he": "מַיִם", "tr": "mayim", "en": "water"},
-            {"he": "חָלָב", "tr": "chalav", "en": "milk"},
-            {"he": "סוּכָּר", "tr": "sukar", "en": "sugar"},
-            {"he": "לֶחֶם", "tr": "lechem", "en": "bread"}
-          ],
-          "sentences": [
-            {"he": "קָפֶה, בְּבַקָּשָׁה", "tr": "kafe, bevakasha", "en": "Coffee, please", "alt": ["בְּבַקָּשָׁה קָפֶה"]},
-            {"he": "מַיִם, בְּבַקָּשָׁה", "tr": "mayim, bevakasha", "en": "Water, please", "alt": ["בְּבַקָּשָׁה מַיִם"]},
-            {"he": "לֹא, תֵּה, בְּבַקָּשָׁה", "tr": "lo, te, bevakasha", "en": "No, tea, please", "alt": ["לֹא בְּבַקָּשָׁה תֵּה"]}
-          ]
-        },
-        {
-          "id": "want",
-          "title": "I want",
-          "tip": "Rotze and rotza look identical without vowel dots. The reader works out which from who is speaking.",
-          "words": [
-            {"he": "רוֹצֶה", "tr": "rotze", "en": "want (man speaking)"},
-            {"he": "רוֹצָה", "tr": "rotza", "en": "want (woman speaking)"},
-            {"he": "עִם", "tr": "im", "en": "with"},
-            {"he": "בְּלִי", "tr": "bli", "en": "without"},
-            {"he": "גַּם", "tr": "gam", "en": "also"}
-          ],
-          "sentences": [
-            {"he": "אֲנִי רוֹצֶה קָפֶה", "tr": "ani rotze kafe", "en": "I want coffee (man speaking)"},
-            {"he": "אֲנִי רוֹצָה תֵּה עִם חָלָב", "tr": "ani rotza te im chalav", "en": "I want tea with milk (woman speaking)"},
-            {"he": "אֲנִי רוֹצֶה קָפֶה בְּלִי סוּכָּר", "tr": "ani rotze kafe bli sukar", "en": "I want coffee without sugar (man speaking)"},
-            {
-              "he": "גַּם אֲנִי רוֹצָה מַיִם",
-              "tr": "gam ani rotza mayim",
-              "en": "I also want water (woman speaking)",
-              "alt": ["אֲנִי גַּם רוֹצָה מַיִם", "אֲנִי רוֹצָה גַּם מַיִם"]
-            }
-          ]
-        },
-        {
-          "id": "order",
-          "title": "Order and pay",
-          "tip": "Efshar means possible. Put it before almost anything to ask for it politely.",
-          "words": [
-            {"he": "אֶפְשָׁר", "tr": "efshar", "en": "can I have"},
-            {"he": "חֶשְׁבּוֹן", "tr": "cheshbon", "en": "bill"},
-            {"he": "כַּמָּה", "tr": "kama", "en": "how much"},
-            {"he": "זֶה", "tr": "ze", "en": "this"},
-            {"he": "עוֹלֶה", "tr": "ole", "en": "costs"},
-            {"he": "טָעִים", "tr": "ta'im", "en": "tasty"}
-          ],
-          "sentences": [
-            {
-              "he": "אֶפְשָׁר חֶשְׁבּוֹן, בְּבַקָּשָׁה?",
-              "tr": "efshar cheshbon, bevakasha?",
-              "en": "Can I have the bill, please?",
-              "alt": ["בְּבַקָּשָׁה אֶפְשָׁר חֶשְׁבּוֹן", "אֶפְשָׁר בְּבַקָּשָׁה חֶשְׁבּוֹן"]
-            },
-            {"he": "כַּמָּה זֶה עוֹלֶה?", "tr": "kama ze ole?", "en": "How much does this cost?"},
-            {"he": "זֶה טָעִים", "tr": "ze ta'im", "en": "This is tasty"},
-            {"he": "אֶפְשָׁר קָפֶה עִם חָלָב?", "tr": "efshar kafe im chalav?", "en": "Can I have coffee with milk?"}
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Around the city",
-      "he": "בָּעִיר",
-      "color": "teal",
-      "lessons": [
-        {
-          "id": "where",
-          "title": "Where is it?",
-          "tip": "Ha- on the front of a word means the: malon is hotel, hamalon is the hotel.",
-          "words": [
-            {"he": "אֵיפֹה", "tr": "eifo", "en": "where"},
-            {"he": "הַתַּחֲנָה", "tr": "hatachana", "en": "the station"},
-            {"he": "הַשֵּׁירוּתִים", "tr": "hasherutim", "en": "the toilets"},
-            {"he": "הַמָּלוֹן", "tr": "hamalon", "en": "the hotel"},
-            {"he": "פֹּה", "tr": "po", "en": "here"},
-            {"he": "שָׁם", "tr": "sham", "en": "there"}
-          ],
-          "sentences": [
-            {"he": "סְלִיחָה, אֵיפֹה הַתַּחֲנָה?", "tr": "slicha, eifo hatachana?", "en": "Excuse me, where is the station?"},
-            {"he": "אֵיפֹה הַשֵּׁירוּתִים?", "tr": "eifo hasherutim?", "en": "Where are the toilets?"},
-            {"he": "הַמָּלוֹן שָׁם", "tr": "hamalon sham", "en": "The hotel is there", "alt": ["שָׁם הַמָּלוֹן"]},
-            {"he": "הַתַּחֲנָה פֹּה", "tr": "hatachana po", "en": "The station is here", "alt": ["פֹּה הַתַּחֲנָה"]}
-          ]
-        },
-        {
-          "id": "ways",
-          "title": "Left and right",
-          "tip": "The -a ending on yamina and smola means towards: to the right, to the left.",
-          "words": [
-            {"he": "יָמִינָה", "tr": "yamina", "en": "to the right"},
-            {"he": "שְׂמֹאלָה", "tr": "smola", "en": "to the left"},
-            {"he": "יָשָׁר", "tr": "yashar", "en": "straight ahead"},
-            {"he": "וְאָז", "tr": "ve'az", "en": "and then"},
-            {"he": "הָאוֹטוֹבּוּס", "tr": "ha'otobus", "en": "the bus"},
-            {"he": "הָרַכֶּבֶת", "tr": "harakevet", "en": "the train"}
-          ],
-          "sentences": [
-            {"he": "יָשָׁר וְאָז יָמִינָה", "tr": "yashar ve'az yamina", "en": "Straight ahead and then to the right"},
-            {"he": "שְׂמֹאלָה וְאָז יָשָׁר", "tr": "smola ve'az yashar", "en": "To the left and then straight ahead"},
-            {"he": "אֵיפֹה הָאוֹטוֹבּוּס?", "tr": "eifo ha'otobus?", "en": "Where is the bus?"},
-            {"he": "סְלִיחָה, אֵיפֹה הָרַכֶּבֶת?", "tr": "slicha, eifo harakevet?", "en": "Excuse me, where is the train?"}
-          ]
-        },
-        {
-          "id": "speak",
-          "title": "I don't understand",
-          "tip": "Put lo before a verb to make it negative: ani mevin, ani lo mevin.",
-          "words": [
-            {"he": "מֵבִין", "tr": "mevin", "en": "understand (man speaking)"},
-            {"he": "מְבִינָה", "tr": "mevina", "en": "understand (woman speaking)"},
-            {"he": "מְדַבֵּר", "tr": "medaber", "en": "speak (man speaking)"},
-            {"he": "מְדַבֶּרֶת", "tr": "medaberet", "en": "speak (woman speaking)"},
-            {"he": "קְצָת", "tr": "ktsat", "en": "a little"},
-            {"he": "עִבְרִית", "tr": "ivrit", "en": "Hebrew"},
-            {"he": "אַנְגְּלִית", "tr": "anglit", "en": "English"}
-          ],
-          "sentences": [
-            {"he": "אֲנִי לֹא מֵבִין", "tr": "ani lo mevin", "en": "I don't understand (man speaking)"},
-            {"he": "אֲנִי לֹא מְבִינָה", "tr": "ani lo mevina", "en": "I don't understand (woman speaking)"},
-            {
-              "he": "אֲנִי מְדַבֵּר קְצָת עִבְרִית",
-              "tr": "ani medaber ktsat ivrit",
-              "en": "I speak a little Hebrew (man speaking)",
-              "alt": ["אֲנִי מְדַבֵּר עִבְרִית קְצָת"]
-            },
-            {"he": "אַתְּ מְדַבֶּרֶת אַנְגְּלִית?", "tr": "at medaberet anglit?", "en": "Do you speak English? (to a woman)"}
           ]
         }
       ]

@@ -11,14 +11,14 @@ A small web app for learning modern, conversational Hebrew. No server, no accoun
 
 ## Add lessons
 
-All content is in `course.js`. Copy a lesson, give it a new `id`, and change the words:
+All content is in `course.js`. The app splits each lesson into small steps on its own, and sections appear in the order listed. Copy a lesson, give it a new `id`, and change the words:
 
 - `he`: Hebrew with vowel dots. The app hides the dots if the learner turns them off.
 - `tr`: pronunciation in English letters.
 - `en`: meaning. Say who is speaking or being spoken to when the form depends on it.
 - `alt`: other correct word orders for a sentence.
 
-Set `"open": true` on a line to unlock all its stops at once, as the first line does.
+Set `"open": true` on a line to unlock all its stops at once, as `From my lessons` does.
 
 Keep the text between the outer braces valid JSON (double quotes, no trailing commas), because the audio script reads it too.
 Do not change the `id` of a lesson people have finished, or they lose that stop.
