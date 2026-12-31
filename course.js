@@ -37,7 +37,6 @@ window.COURSE = {
             {"he": "לְהִתְרָאוֹת", "tr": "lehitra'ot", "en": "goodbye"},
             {"he": "אַהְלָן", "tr": "ahlan", "en": "hi (slang)"},
             {"he": "אָחִי", "tr": "achi", "en": "bro (to a man)"},
-            {"he": "אֲחוֹתִי", "tr": "achoti", "en": "sis (to a woman)"},
             {"he": "אַלּוּף", "tr": "aluf", "en": "champ (to a man)"}
           ],
           "sentences": [
