@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davar Hebrew</title>
 <meta name="claude:search" content="Davar is a small language-learning app for modern conversational Hebrew. Learners work through short lessons: the alphabet, greetings, the café and getting around the city. Exercises include multiple choice, listening, matching pairs and building sentences, with points and a daily streak.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#191b22,#f3f3f5);--soft:light-dark(#f1f1f3,#23262e);--rule:light-dark(#c9cad1,#474b57);--mute:light-dark(#5a5d69,#b0b3be);
 --red:#c8202f;--blue:#1257b8;--purple:#7435b0;--teal:#00756d;--orange:#b04a00;--sun:#ffcf33;--good:light-dark(#d9f3df,#173d24);--bad:light-dark(#fde0e0,#4a1c20)}
@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}h1,h2{line-height:1.1}
 <main id="home">
 <style>
 .hero{background:var(--red);color:#fff;padding-block:22px 20px}
-.hero{text-align:center}.hero h1 span{display:block;font:900 84px/1.1 'Frank Ruhl Libre','Noto Serif Hebrew',serif}.hero h1 small{display:block;font-size:18px;font-weight:500}
+.hero h1 span{margin-left:.3em}
 .stats{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:14px;align-items:center}
 .stats b{font-size:22px;font-weight:800}
 .stats button{margin-inline-start:auto;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
@@ -42,7 +42,7 @@ summary small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}
 .st:disabled{cursor:default;color:var(--mute)}
 #map{padding-bottom:40px}
 </style>
-<header class="hero"><div class="w"><h1><span lang="he">דבר</span><small>Davar</small></h1></div></header>
+<header class="hero"><div class="w"><h1>Davar<span lang="he">דָּבָר</span></h1></div></header>
 <div class="w"><div class="stats"><span><b id="streak">0</b> day streak</span><span><b id="xp">0</b> points</span><button id="set" aria-expanded="false" aria-controls="opts">Settings</button></div>
 <div class="opts" id="opts" hidden><label><input type="checkbox" id="nikud">Show vowel dots (nikud)</label><label><input type="checkbox" id="tr">Show pronunciation in English letters</label><label><input type="checkbox" id="snd">Sound and listening exercises</label><p id="voice"></p><button id="reset">Reset my progress</button></div>
 <button class="big" id="cont"></button>
