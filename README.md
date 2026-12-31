@@ -1,4 +1,4 @@
-# Kav Hebrew
+# Davar Hebrew
 
 A small web app for learning modern, conversational Hebrew. No server, no accounts, no build step.
 
