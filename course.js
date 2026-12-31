@@ -60,14 +60,17 @@ window.COURSE = {
             {"he": "אַשְׁכָּרָה", "tr": "ashkara", "en": "seriously, for real"},
             {"he": "אֵין מַצָּב", "tr": "ein matzav", "en": "no way"},
             {"he": "בָּלָגָן", "tr": "balagan", "en": "a mess, chaos"},
-            {"he": "סְתָם", "tr": "stam", "en": "just kidding"}
+            {"he": "סְתָם", "tr": "stam", "en": "just kidding"},
+            {"he": "חֲבֵרִים", "tr": "chaverim", "en": "friends"},
+            {"he": "מִשְׁפָּחָה", "tr": "mishpacha", "en": "family (also a close group)"}
           ],
           "sentences": [
             {"he": "אַהְלָן, אָחִי", "tr": "ahlan, achi", "en": "Hi, bro"},
             {"he": "מַה נִּשְׁמַע, אַלּוּף?", "tr": "ma nishma, aluf?", "en": "How's it going, champ?"},
             {"he": "סַבָּבָּה, אָחִי", "tr": "sababa, achi", "en": "Cool, bro"},
             {"he": "יָאלְלָה, גֶּבֶר", "tr": "yalla, gever", "en": "Come on, dude"},
-            {"he": "אַחְלָה קָפֶה", "tr": "achla kafe", "en": "Great coffee"}
+            {"he": "אַחְלָה קָפֶה", "tr": "achla kafe", "en": "Great coffee"},
+            {"he": "שָׁלוֹם, חֲבֵרִים", "tr": "shalom, chaverim", "en": "Hey, friends"}
           ]
         },
         {
