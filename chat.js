@@ -7,8 +7,10 @@ const PLACES=[O('London','מִלּוֹנְדוֹן','mi-London'),O('England','מ
 // "In" forms, for "I was born in ...".
 const IN={'London':['בְּלוֹנְדוֹן','be-London'],'England':['בְּאַנְגְּלִיָּה','be-Angliya'],'Scotland':['בִּסְקוֹטְלַנְד','bi-Skotland'],'Wales':['בְּוֵיְלְס','be-Wales'],'Ireland':['בְּאִירְלַנְד','be-Irland'],'the USA':['בְּאַרְצוֹת הַבְּרִית','be-Artsot ha-Brit'],'Canada':['בְּקָנָדָה','be-Kanada'],'Israel':['בְּיִשְׂרָאֵל','be-Yisrael'],'France':['בְּצָרְפַת','be-Tsarfat'],'Spain':['בִּסְפָרַד','bi-Sfarad'],'Italy':['בְּאִיטַלְיָה','be-Italya'],'Germany':['בְּגֶרְמַנְיָה','be-Germanya'],'Poland':['בְּפוֹלִין','be-Polin'],'Russia':['בְּרוּסְיָה','be-Rusya'],'Morocco':['בְּמָרוֹקוֹ','be-Maroko'],'Iraq':['בְּעִירָאק','be-Irak'],'India':['בְּהוֹדוּ','be-Hodu'],'South Africa':['בִּדְרוֹם אַפְרִיקָה','bi-Drom Afrika'],'Australia':['בְּאוֹסְטְרַלְיָה','be-Ostralya']};
 const born=v=>IN[v]||['בְּ־'+v,'be-'+v];
-// The two places your parents are from. Older profiles stored them differently.
-const folks=p=>[p.mom||p.parents||p.from,p.dad||p.parents||p.from];
+// Where your parents are from: none, one or two places. Older profiles stored this differently.
+const folks=p=>[...new Set([p.mom??p.parents,p.dad??p.parents].filter(Boolean))];
+// Anything left blank in the profile is never asked about.
+const has=(p,k)=>k==='from'?!!(p.from||folks(p).length):['pet','music','artist','plays'].includes(k)?!!p[k]:true;
 const PETS=[O('no pets','',''),O('a dog','כֶּלֶב','kelev'),O('a female dog','כַּלְבָּה','kalba'),O('a cat','חָתוּל','chatul'),O('a female cat','חֲתוּלָה','chatula'),O('a rabbit','שָׁפָן','shafan'),O('a hedgehog','קִיפּוֹד','kipod'),O('a fish','דָּג','dag'),O('a parrot','תּוּכִּי','tuki')];
 const MUSIC=[O('pop','פּוֹפּ','pop'),O('rock','רוֹק','rok'),O('jazz','גָּ\'ז','jez'),O('hip hop','הִיפּ הוֹפּ','hip hop'),O('metal','מֶטָאל','metal'),O('classical music','מוּזִיקָה קְלָאסִית','muzika klasit'),O('Mizrahi music','מוּזִיקָה מִזְרָחִית','muzika mizrachit')];
 const PLAYS=[O('nothing','',''),O('guitar','גִּיטָרָה','gitara'),O('piano','פְּסַנְתֵּר','psanter'),O('drums','תּוּפִּים','tupim'),O('violin','כִּינּוֹר','kinor'),O('flute','חָלִיל','chalil'),O('bass','בַּס','bas')];
@@ -26,9 +28,11 @@ const A={
   well:()=>line('הַכֹּל בְּסֵדֶר, תּוֹדָה','hakol beseder, toda',"Everything's fine, thanks"),
   name:p=>line('קוֹרְאִים לִי '+p.name,'korim li '+p.name,'My name is '+p.name),
   from:p=>{
-    const here=place(p.from),[a,b]=folks(p),x=place(a),y=place(b),two=a!==b;
-    const he=x.he+(two?' וּ'+y.he:''),tr=x.tr+(two?' u-'+y.tr:''),en=x.en+(two?' and '+y.en:'');
-    if(!two&&a===p.from)return line('אֲנִי '+here.he+', וְגַם הַהוֹרִים שֶׁלִּי','ani '+here.tr+', ve-gam ha-horim sheli',"I'm from "+here.en+', and so are my parents');
+    const own=folks(p).map(place),he=own.map(x=>x.he).join(' וּ'),tr=own.map(x=>x.tr).join(' u-'),en=own.map(x=>x.en).join(' and ');
+    if(!p.from)return line('הַהוֹרִים שֶׁלִּי '+he,'ha-horim sheli '+tr,'My parents are from '+en);
+    const here=place(p.from);
+    if(!own.length)return line('אֲנִי '+here.he,'ani '+here.tr,"I'm from "+here.en);
+    if(own.length===1&&own[0].en===p.from)return line('אֲנִי '+here.he+', וְגַם הַהוֹרִים שֶׁלִּי','ani '+here.tr+', ve-gam ha-horim sheli',"I'm from "+here.en+', and so are my parents');
     if(p.style==='second'){const [bh,bt]=born(p.from);return line('אֲנִי דּוֹר שֵׁנִי לִמְהַגְּרִים '+he+', וְנוֹלַדְתִּי '+bh,'ani dor sheni le-mehagrim '+tr+', ve-noladti '+bt,"I'm a second-generation immigrant from "+en+', born in '+here.en)}
     return line('אֲנִי '+here.he+', אֲבָל הַהוֹרִים שֶׁלִּי '+he,'ani '+here.tr+', aval ha-horim sheli '+tr,"I'm from "+here.en+', but my parents are from '+en);
   },
@@ -63,21 +67,21 @@ const show=html=>{$('home').hidden=true;$('lesson').hidden=true;$('social').hidd
 const txt=l=>`<span lang="he">${D.he(l.he)}</span>${D.P().tr?`<small>${esc(l.tr)}</small>`:''}`;
 
 function profile(then){
-  const p=D.P().me||{g:'m',name:'',from:'England',mom:'England',dad:'England',pet:'no pets',music:'pop',artist:'',plays:'nothing'};
-  const sel=(id,label,list,v)=>`<label>${label}<select id="${id}">${list.map(x=>`<option value="${esc(x.en??x[0])}" ${(x.en??x[0])===v?'selected':''}>${esc(x.en??x[1])}</option>`).join('')}</select></label>`;
-  const [mom,dad]=folks(p);
-  const places=[...PLACES];for(const v of[p.from,mom,dad])if(!places.some(x=>x.en===v))places.push({en:v});
-  show(`<h2>My profile</h2><p class="mute">Write in English. It stays on this device.</p><form id="pf">
+  const p=D.P().me||{g:'m',name:'',from:'',mom:'',dad:'',pet:'',music:'',artist:'',plays:''};
+  const sel=(id,label,list,v,skip)=>`<label>${label}<select id="${id}">${skip?'<option value="">Skip</option>':''}${list.map(x=>`<option value="${esc(x.en??x[0])}" ${(x.en??x[0])===v?'selected':''}>${esc(x.en??x[1])}</option>`).join('')}</select></label>`;
+  const mom=p.mom??p.parents??'',dad=p.dad??p.parents??'';
+  const places=[...PLACES];for(const v of[p.from,mom,dad])if(v&&!places.some(x=>x.en===v))places.push({en:v});
+  show(`<h2>My profile</h2><p class="mute">Only your name is needed. It stays on this device.</p><form id="pf">
   <label>Your name<input id="p-name" required maxlength="24" value="${esc(p.name)}"></label>
   ${sel('p-g','Hebrew forms to use for you',[['m','Masculine'],['f','Feminine']],p.g)}
-  ${sel('p-from','Where you were born',places,p.from)}
-  ${sel('p-mom','Where your parents are from',places,mom)}
-  ${sel('p-dad','Second place (pick the same if there is only one)',places,dad)}
+  ${sel('p-from','Where you were born (optional)',places,p.from,true)}
+  ${sel('p-mom','Where your parents are from (optional)',places,mom,true)}
+  ${sel('p-dad','Second place (optional)',places,dad,true)}
   ${sel('p-style','How to say it',[['but',"I'm from …, but my parents are from …"],['second',"I'm a second-generation immigrant from …"]],p.style||'but')}
-  ${sel('p-pet','Your pet',PETS,p.pet)}
-  ${sel('p-music','Music you like',MUSIC,p.music)}
-  <label>Favourite artist or band<input id="p-artist" maxlength="40" value="${esc(p.artist)}"></label>
-  ${sel('p-plays','Instrument you play',PLAYS,p.plays)}
+  ${sel('p-pet','Your pet (optional)',PETS,p.pet,true)}
+  ${sel('p-music','Music you like (optional)',MUSIC,p.music,true)}
+  <label>Favourite artist or band (optional)<input id="p-artist" maxlength="40" value="${esc(p.artist)}"></label>
+  ${sel('p-plays','Instrument you play (optional)',PLAYS,p.plays,true)}
   <button class="big">Save profile</button></form>`);
   $('pf').onsubmit=e=>{e.preventDefault();const me={};for(const k of['name','g','from','mom','dad','style','pet','music','artist','plays'])me[k]=$('p-'+k).value.trim();
     if(!me.name)return $('p-name').focus();D.P().me=me;D.save();then?then():D.home()};
@@ -94,12 +98,12 @@ function chat(f){
   show(`<h2>Chat with ${esc(f.name)}</h2><div id="log" aria-live="polite"></div><div id="turn"></div>`);
   const bubble=(l,mine)=>{const b=document.createElement('button');b.className='bub'+(mine?' mine':'');b.innerHTML=txt(l)+`<em>${esc(l.en)}</em>`;b.onclick=()=>say(l);$('log').append(b);return b};
   const ask=()=>{
-    const q=QUESTIONS.filter(([k])=>k!=='artist'||me.artist)[n];
+    const q=QUESTIONS.filter(([k])=>has(me,k))[n];
     if(!q){D.P().xp+=score;D.save();$('turn').innerHTML=`<h3>Conversation done: +${score} points</h3><button class="big" id="again">Talk to someone else</button>`;$('again').onclick=people;return}
     const [key,build]=q,asked=build(me.g),right=A[key](me);
     bubble(asked);say(asked);
     // Wrong choices are answers to other questions, so only one fits.
-    const wrong=shuffle(Object.keys(A).filter(k=>k!==key&&(k!=='artist'||me.artist))).slice(0,2).map(k=>A[k](me));
+    const wrong=shuffle(Object.keys(A).filter(k=>k!==key&&has(me,k))).slice(0,2).map(k=>A[k](me));
     const opts=shuffle([right,...wrong]);let missed=false;
     $('turn').innerHTML=`<p class="mute">Your turn. Say: <b>${esc(right.en)}</b></p>`+opts.map((o,i)=>`<button class="row say" data-i="${i}">${txt(o)}</button>`).join('');
     $('turn').querySelectorAll('.row').forEach(b=>b.onclick=()=>{
