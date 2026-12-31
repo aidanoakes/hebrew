@@ -155,7 +155,7 @@ function start(l){
 function teach(){
   const {w}=cur,S=$('stage'),letter=!!w.say;
   step='intro';$('go').textContent='Got it';$('go').disabled=false;
-  S.innerHTML=`<h2>${cur.sentence?'Now put them together':letter?'New letter':'New word'}</h2>${heCard(w,true)}<div class="new1"><p>${esc(w.en)}</p><small>${esc(w.note||(P.tr?w.tr:''))}</small></div>${cur.tip?`<p class="tip" style="margin-top:20px">${esc(L.tip)}</p>`:''}`;
+  S.innerHTML=`<h2>${cur.sentence?'Now put them together':w.group?'New letter group':letter?'New letter':'New word'}</h2>${heCard(w,true)}<div class="new1"><p>${esc(w.en)}</p><small>${esc(w.note||(P.tr?w.tr:''))}</small></div>${cur.tip?`<p class="tip" style="margin-top:20px">${esc(L.tip)}</p>`:''}`;
   S.onclick=e=>{if(e.target.closest('#hear'))say(w)};say(w);
 }
 function progress(){const p=total?Math.round(right/total*100):0;$('prog').style.width=p+'%';$('prog').parentNode.setAttribute('aria-valuenow',p)}
@@ -169,9 +169,9 @@ function next(){
   if(t==='order')return order();
   const n=(cur.size||4)-1,near=cur.near?others(w,cur.near,n):[];
   const opts=shuffle([w,...near,...others(w,cur.pool.filter(o=>near.every(x=>bare(x.he)!==bare(o.he)&&x.en!==o.en)),n-near.length)]),inHe=t!=='read',letter=!!w.say;
-  S.innerHTML=(t==='read'?`<h2>${letter?'Which letter is this?':'What does this mean?'}</h2>${heCard(w,letter)}`:
+  S.innerHTML=(t==='read'?`<h2>${w.group?'Which letters are these?':letter?'Which letter is this?':'What does this mean?'}</h2>${heCard(w,letter)}`:
     t==='hear'?`<h2>What do you hear?</h2><button class="play" id="hear" aria-label="Play again">${icon}Play again</button>`:
-    `<h2>${letter?'Find the letter '+esc(w.en):'How do you say \u201c'+esc(w.en)+'\u201d?'}</h2>`)+
+    `<h2>${w.group?'Find '+esc(w.en):letter?'Find the letter '+esc(w.en):'How do you say \u201c'+esc(w.en)+'\u201d?'}</h2>`)+
     `<div class="ch">${opts.map((o,i)=>`<button data-i="${i}" ${inHe?'lang="he"':''}>${inHe?he(o.he):esc(o.en)}</button>`).join('')}</div>`;
   if(t!=='pick')say(w);
   S.onclick=e=>{if(e.target.closest('#hear'))return say(w);const b=e.target.closest('.ch button');if(!b||step!=='ask')return;

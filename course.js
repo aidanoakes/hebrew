@@ -506,8 +506,33 @@ window.COURSE = {
             {"he": "ף", "say": "פֵּא סוֹפִית", "tr": "Final Pe", "en": "Final Pe", "note": "f"},
             {"he": "ץ", "say": "צָדִי סוֹפִית", "tr": "Final Tsadi", "en": "Final Tsadi", "note": "ts"}
           ]
+        },
+        {
+          "id": "abcwords",
+          "title": "The alphabet in six words",
+          "kind": "letters",
+          "tip": "Read in order, these six made-up words run through all 22 letters. They have no meaning; they are just a memory trick.",
+          "words": [
+            {"he": "אַבְּגַד", "say": "אַבְּגַד", "tr": "abgad", "en": "Alef to Dalet", "note": "abgad", "group": true},
+            {"he": "הַוַּז", "say": "הַוַּז", "tr": "havaz", "en": "He to Zayin", "note": "havaz", "group": true},
+            {"he": "חַטִּי", "say": "חַטִּי", "tr": "chati", "en": "Het to Yod", "note": "chati", "group": true},
+            {"he": "כַּלְמַן", "say": "כַּלְמַן", "tr": "kalman", "en": "Kaf to Nun", "note": "kalman", "group": true},
+            {"he": "סַעֲפַץ", "say": "סַעֲפַץ", "tr": "sa'fatz", "en": "Samekh to Tsadi", "note": "sa'fatz", "group": true},
+            {"he": "קְרָשַׁת", "say": "קְרָשַׁת", "tr": "karshat", "en": "Qof to Tav", "note": "karshat", "group": true}
+          ],
+          "sentences": [
+            {
+              "he": "אַבְּגַד הַוַּז חַטִּי כַּלְמַן סַעֲפַץ קְרָשַׁת",
+              "say": "אַבְּגַד הַוַּז חַטִּי כַּלְמַן סַעֲפַץ קְרָשַׁת",
+              "tr": "abgad havaz chati kalman sa'fatz karshat",
+              "en": "The whole alphabet",
+              "note": "abgad havaz chati kalman sa'fatz karshat",
+              "group": true
+            }
+          ]
         }
-      ]
+      ],
+      "open": true
     }
   ]
 };
