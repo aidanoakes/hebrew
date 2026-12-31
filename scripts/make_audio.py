@@ -4,13 +4,13 @@
   python3 scripts/make_audio.py
 
 Run it on your own computer. Never put the key in the repository or the website.
-Set KAV_VOICE to use another he-IL voice. Delete an mp3 to have it recorded again.
+The default voice is Chirp 3 HD "Kore"; set KAV_VOICE to use another he-IL voice. Delete an mp3 to have it recorded again.
 """
 import base64, hashlib, json, os, pathlib, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = os.environ.get("KAV_TTS_URL", "https://texttospeech.googleapis.com/v1/text:synthesize")
-VOICE = os.environ.get("KAV_VOICE", "he-IL-Wavenet-A")
+VOICE = os.environ.get("KAV_VOICE", "he-IL-Chirp3-HD-Kore")
 
 
 def texts():

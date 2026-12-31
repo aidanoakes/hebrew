@@ -25,7 +25,7 @@ Do not change the `id` of a lesson people have finished, or they lose that stop.
 
 ## Add a voice
 
-Without audio files, the app uses the Hebrew voice on the learner's device, if there is one. To give everyone the same voice, record the course once:
+Without audio files, the app uses the Hebrew voice on the learner's device, if there is one. To give everyone the same voice, record the course once with Google's Chirp 3 HD voice "Kore":
 
     export GOOGLE_TTS_KEY=your-key
     python3 scripts/make_audio.py
