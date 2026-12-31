@@ -21,7 +21,8 @@ const A={
   well:()=>line('הַכֹּל בְּסֵדֶר, תּוֹדָה','hakol beseder, toda',"Everything's fine, thanks"),
   name:p=>line('קוֹרְאִים לִי '+p.name,'korim li '+p.name,'My name is '+p.name),
   from:p=>{const x=place(p.from);return line('אֲנִי '+x.he,'ani '+x.tr,"I'm from "+x.en)},
-  parents:p=>{const x=place(p.parents);return line('הַהוֹרִים שֶׁלִּי '+x.he,'ha-horim sheli '+x.tr,'My parents are from '+x.en)},
+  mom:p=>{const x=place(p.mom||p.parents);return line('אִמָּא שֶׁלִּי '+x.he,'ima sheli '+x.tr,'My mom is from '+x.en)},
+  dad:p=>{const x=place(p.dad||p.parents);return line('אַבָּא שֶׁלִּי '+x.he,'aba sheli '+x.tr,'My dad is from '+x.en)},
   pet:p=>{const x=find(PETS,p.pet);return x.he?line('יֵשׁ לִי '+x.he,'yesh li '+x.tr,'I have '+x.en):line('אֵין לִי חַיּוֹת מַחְמָד','ein li chayot machmad',"I don't have pets")},
   music:p=>{const x=find(MUSIC,p.music);return line('אֲנִי '+G(p.g,'אוֹהֵב ','אוֹהֶבֶת ')+x.he,'ani '+G(p.g,'ohev ','ohevet ')+x.tr,'I love '+x.en)},
   artist:p=>line('אֲנִי הֲכִי '+G(p.g,'אוֹהֵב','אוֹהֶבֶת')+' אֶת '+p.artist,'ani hachi '+G(p.g,'ohev','ohevet')+' et '+p.artist,'I love '+p.artist+' most'),
@@ -33,7 +34,8 @@ const QUESTIONS=[
   ['well',g=>line('אַהְלָן! מַה נִּשְׁמַע?','ahlan! ma nishma?',"Hi! How's it going?")],
   ['name',g=>line(G(g,'אֵיךְ קוֹרְאִים לְךָ?','אֵיךְ קוֹרְאִים לָךְ?'),G(g,'eich korim lecha?','eich korim lach?'),"What's your name?")],
   ['from',g=>line(G(g,'מֵאֵיפֹה אַתָּה?','מֵאֵיפֹה אַתְּ?'),G(g,'me-eifo ata?','me-eifo at?'),'Where are you from?')],
-  ['parents',g=>line(G(g,'מֵאֵיפֹה הַהוֹרִים שֶׁלְּךָ?','מֵאֵיפֹה הַהוֹרִים שֶׁלָּךְ?'),G(g,'me-eifo ha-horim shelcha?','me-eifo ha-horim shelach?'),'Where are your parents from?')],
+  ['mom',g=>line(G(g,'מֵאֵיפֹה אִמָּא שֶׁלְּךָ?','מֵאֵיפֹה אִמָּא שֶׁלָּךְ?'),G(g,'me-eifo ima shelcha?','me-eifo ima shelach?'),'Where is your mom from?')],
+  ['dad',g=>line(G(g,'מֵאֵיפֹה אַבָּא שֶׁלְּךָ?','מֵאֵיפֹה אַבָּא שֶׁלָּךְ?'),G(g,'me-eifo aba shelcha?','me-eifo aba shelach?'),'Where is your dad from?')],
   ['pet',g=>line(G(g,'יֵשׁ לְךָ חַיּוֹת מַחְמָד?','יֵשׁ לָךְ חַיּוֹת מַחְמָד?'),G(g,'yesh lecha chayot machmad?','yesh lach chayot machmad?'),'Do you have pets?')],
   ['music',g=>line(G(g,'אֵיזוֹ מוּזִיקָה אַתָּה אוֹהֵב?','אֵיזוֹ מוּזִיקָה אַתְּ אוֹהֶבֶת?'),G(g,'eizo muzika ata ohev?','eizo muzika at ohevet?'),'What music do you like?')],
   ['artist',g=>line(G(g,'מָה אַתָּה הֲכִי אוֹהֵב לִשְׁמוֹעַ?','מָה אַתְּ הֲכִי אוֹהֶבֶת לִשְׁמוֹעַ?'),G(g,'ma ata hachi ohev lishmoa?','ma at hachi ohevet lishmoa?'),'What do you most like listening to?')],
@@ -43,7 +45,7 @@ const QUESTIONS=[
 
 function makeFriend(used=[]){
   const g=Math.random()<.5?'m':'f',free=NAMES[g].filter(n=>!used.includes(n));
-  return {g,name:pickOne(free.length?free:NAMES[g]),from:pickOne(PLACES).en,parents:pickOne(PLACES).en,pet:pickOne(PETS).en,music:pickOne(MUSIC).en,artist:pickOne(ARTISTS),plays:pickOne(PLAYS).en,points:20+Math.random()*380|0};
+  return {g,name:pickOne(free.length?free:NAMES[g]),from:pickOne(PLACES).en,mom:pickOne(PLACES).en,dad:pickOne(PLACES).en,pet:pickOne(PETS).en,music:pickOne(MUSIC).en,artist:pickOne(ARTISTS),plays:pickOne(PLAYS).en,points:20+Math.random()*380|0};
 }
 function friends(){
   const P=D.P();
@@ -54,20 +56,22 @@ const show=html=>{$('home').hidden=true;$('lesson').hidden=true;$('social').hidd
 const txt=l=>`<span lang="he">${D.he(l.he)}</span>${D.P().tr?`<small>${esc(l.tr)}</small>`:''}`;
 
 function profile(then){
-  const p=D.P().me||{g:'m',name:'',from:'England',parents:'England',pet:'no pets',music:'pop',artist:'',plays:'nothing'};
+  const p=D.P().me||{g:'m',name:'',from:'England',mom:'England',dad:'England',pet:'no pets',music:'pop',artist:'',plays:'nothing'};
   const sel=(id,label,list,v)=>`<label>${label}<select id="${id}">${list.map(x=>`<option value="${esc(x.en??x[0])}" ${(x.en??x[0])===v?'selected':''}>${esc(x.en??x[1])}</option>`).join('')}</select></label>`;
-  const places=[...PLACES];for(const v of[p.from,p.parents])if(!places.some(x=>x.en===v))places.push({en:v});
+  const mom=p.mom||p.parents||'England',dad=p.dad||p.parents||'England';
+  const places=[...PLACES];for(const v of[p.from,mom,dad])if(!places.some(x=>x.en===v))places.push({en:v});
   show(`<h2>My profile</h2><p class="mute">Write in English. It stays on this device.</p><form id="pf">
   <label>Your name<input id="p-name" required maxlength="24" value="${esc(p.name)}"></label>
   ${sel('p-g','Hebrew forms to use for you',[['m','Masculine'],['f','Feminine']],p.g)}
   ${sel('p-from','Where you are from',places,p.from)}
-  ${sel('p-parents','Where your parents are from',places,p.parents)}
+  ${sel('p-mom','Where your mom is from',places,mom)}
+  ${sel('p-dad','Where your dad is from',places,dad)}
   ${sel('p-pet','Your pet',PETS,p.pet)}
   ${sel('p-music','Music you like',MUSIC,p.music)}
   <label>Favourite artist or band<input id="p-artist" maxlength="40" value="${esc(p.artist)}"></label>
   ${sel('p-plays','Instrument you play',PLAYS,p.plays)}
   <button class="big">Save profile</button></form>`);
-  $('pf').onsubmit=e=>{e.preventDefault();const me={};for(const k of['name','g','from','parents','pet','music','artist','plays'])me[k]=$('p-'+k).value.trim();
+  $('pf').onsubmit=e=>{e.preventDefault();const me={};for(const k of['name','g','from','mom','dad','pet','music','artist','plays'])me[k]=$('p-'+k).value.trim();
     if(!me.name)return $('p-name').focus();D.P().me=me;D.save();then?then():D.home()};
 }
 function people(){
